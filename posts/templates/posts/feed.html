@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convo | Feed</title>
+</head>
+<body>
+    <h1>Convo Feed</h1>
+
+    {% if user.is_authenticated %}
+        <p>Welcome, {{ user.username }}!</p>
+        <a href="{% url 'create_post' %}">Create Post</a>
+        <a href="{% url 'profile' user.username %}">My Profile</a>
+        <a href="{% url 'edit_profile' %}">Edit Profile</a>
+        <form method="POST" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="{% url 'login' %}">Login</a>
+        <a href="{% url 'register' %}">Register</a>
+    {% endif %}
+
+    <hr>
+
+    {% for post in posts %}
+        <article>
+            <h3>
+                <a href="{% url 'profile' post.author.username %}">
+                    {{ post.author.username }}
+                </a>
+            </h3>
+
+            <p>{{ post.content }}</p>
+            <small>{{ post.created_at }}</small>
+
+            <p>Likes: {{ post.likes.count }}</p>
+            <p>Comments: {{ post.comments.count }}</p>
+
+            {% if user == post.author %}
+                <form method="POST"
+                      action="{% url 'delete_post' post.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Delete Post</button>
+                </form>
+            {% endif %}
+
+            {% if user.is_authenticated %}
+                <form method="POST"
+                      action="{% url 'toggle_like' post.id %}">
+                    {% csrf_token %}
+                    <button type="submit">Like / Unlike</button>
+                </form>
+
+                <form method="POST"
+                      action="{% url 'create_comment' post.id %}">
+                    {% csrf_token %}
+                    <textarea name="content"
+                              placeholder="Write a comment..."
+                              required></textarea>
+                    <button type="submit">Comment</button>
+                </form>
+            {% endif %}
+
+            {% for comment in post.comments.all %}
+                <p>
+                    <strong>{{ comment.author.username }}:</strong>
+                    {{ comment.content }}
+                </p>
+            {% endfor %}
+        </article>
+        <hr>
+    {% empty %}
+        <p>No posts yet. Be the first to share something!</p>
+    {% endfor %}
+</body>
+</html>
