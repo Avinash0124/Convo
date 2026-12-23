@@ -1,24 +1,38 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Profile | Convo</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-    <h1>Edit Your Profile</h1>
+{% block title %}Edit Profile | Convo{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
+{% block content %}
 
-        {{ form.as_p }}
+<div class="edit-profile-container">
 
-        <button type="submit">Save Changes</button>
-    </form>
+    <div class="edit-profile-card">
 
-    <a href="{% url 'feed' %}">Back to Feed</a>
+        <div class="edit-profile-header">
+            <h1>Edit Your Profile</h1>
+            <p>Update your information and tell people about yourself.</p>
+        </div>
 
-</body>
-</html>
+        <form method="POST" class="edit-profile-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="edit-profile-actions">
+                <a href="{% url 'profile' request.user.username %}"
+                   class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

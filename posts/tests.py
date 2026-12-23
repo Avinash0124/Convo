@@ -168,3 +168,97 @@ class FeedTests(TestCase):
         )
 
         self.assertContains(response, 'feeduser')
+
+class CommentDeletionTests(TestCase):
+
+    def setUp(self):
+        self.owner = User.objects.create_user(
+            username='commentowner',
+            password='StrongTestPass123!'
+        )
+
+        self.other_user = User.objects.create_user(
+            username='otheruser',
+            password='StrongTestPass123!'
+        )
+
+        self.post = Post.objects.create(
+            author=self.other_user,
+            content='Post for comment deletion testing.'
+        )
+
+        self.comment = Comment.objects.create(
+            post=self.post,
+            author=self.owner,
+            content='Comment to test deletion.'
+        )
+
+    def test_owner_can_delete_comment(self):
+        self.client.force_login(self.owner)
+
+        response = self.client.post(
+            reverse(
+                'delete_comment',
+                args=[self.comment.id]
+            )
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.assertFalse(
+            Comment.objects.filter(
+                id=self.comment.id
+            ).exists()
+        )
+
+    def test_other_user_cannot_delete_comment(self):
+        self.client.force_login(self.other_user)
+
+        response = self.client.post(
+            reverse(
+                'delete_comment',
+                args=[self.comment.id]
+            )
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.assertTrue(
+            Comment.objects.filter(
+                id=self.comment.id
+            ).exists()
+        )
+
+    def test_get_request_cannot_delete_comment(self):
+        self.client.force_login(self.owner)
+
+        response = self.client.get(
+            reverse(
+                'delete_comment',
+                args=[self.comment.id]
+            )
+        )
+
+        self.assertEqual(response.status_code, 405)
+
+        self.assertTrue(
+            Comment.objects.filter(
+                id=self.comment.id
+            ).exists()
+        )
+
+    def test_unauthenticated_user_cannot_delete_comment(self):
+        response = self.client.post(
+            reverse(
+                'delete_comment',
+                args=[self.comment.id]
+            )
+        )
+
+        self.assertEqual(response.status_code, 302)
+
+        self.assertTrue(
+            Comment.objects.filter(
+                id=self.comment.id
+            ).exists()
+        )

@@ -1,5 +1,7 @@
 from django.shortcuts import render,redirect
 from django.contrib import messages
+
+from posts.models import Post
 from .forms import RegisterForm
 from django.contrib.auth.views import LoginView,LogoutView
 from django.contrib.auth.decorators import login_required
@@ -50,12 +52,27 @@ def profile_view(request, username):
             following=profile.user
         ).exists()
 
+    posts = Post.objects.filter(
+        author=profile.user
+    ).order_by('-created_at')
+
+    followers_count = Follow.objects.filter(
+        following=profile.user
+    ).count()
+
+    following_count = Follow.objects.filter(
+        follower=profile.user
+    ).count()
+
     return render(
         request,
         'accounts/profile.html',
         {
             'profile': profile,
-            'is_following': is_following
+            'is_following': is_following,
+            'posts': posts,
+            'followers_count': followers_count,
+            'following_count': following_count,
         }
     )
 

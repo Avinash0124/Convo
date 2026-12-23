@@ -1,27 +1,38 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Register | Convo</title>
-</head>
-<body>
+{% extends 'base.html' %}
 
-    <h1>Create Your Convo Account</h1>
+{% block title %}Create Account | Convo{% endblock %}
 
-    <form method="POST">
-        {% csrf_token %}
+{% block content %}
 
-        {{ form.as_p }}
+<div class="auth-container">
 
-        <button type="submit">Register</button>
-    </form>
+    <div class="auth-card">
 
-    <p>
-        Already have an account?
-        <a href="{% url 'login' %}">Login</a>
-    </p>
+        <div class="auth-header">
+            <h1>Join Convo</h1>
+            <p>Create your account and join the conversation.</p>
+        </div>
 
-</body>
-</html>
+        <form method="POST">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <button type="submit" class="btn auth-button">
+                Create Account
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            <p>
+                Already have an account?
+                <a href="{% url 'login' %}">Login</a>
+            </p>
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

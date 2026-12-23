@@ -1,23 +1,37 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Post | Convo</title>
-</head>
-<body>
 
-    <h1>Create a Post</h1>
+{% extends 'base.html' %}
 
-    <form method="POST">
-        {% csrf_token %}
+{% block title %}Create Post | Convo{% endblock %}
 
-        {{ form.as_p }}
+{% block content %}
 
-        <button type="submit">Publish Post</button>
-    </form>
+<div class="create-post-container">
 
-    <a href="{% url 'feed' %}">Back to Feed</a>
+    <div class="create-post-card">
 
-</body>
-</html>
+        <div class="create-post-header">
+            <h1>Create a Post</h1>
+            <p>Share your thoughts with the Convo community.</p>
+        </div>
+
+        <form method="POST" class="create-post-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="create-post-actions">
+                <a href="{% url 'feed' %}" class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn">
+                    Publish Post
+                </button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

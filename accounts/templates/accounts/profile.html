@@ -1,41 +1,123 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ profile.user.username }} | Convo</title>
-</head>
-<body>
-    <h1>{{ profile.user.username }}</h1>
+{% extends 'base.html' %}
 
-    <h3>About</h3>
-    <p>{{ profile.bio|default:"No bio available." }}</p>
+{% block title %}{{ profile.user.username }} | Convo{% endblock %}
 
-    <p>Joined: {{ profile.created_at }}</p>
+{% block content %}
 
-    {% if request.user == profile.user %}
-        <a href="{% url 'edit_profile' %}">Edit Profile</a>
-    {% endif %}
+<div class="profile-container">
 
+    <!-- Profile Information -->
+    <section class="profile-card">
 
-{% if request.user.is_authenticated and request.user != profile.user %}
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ profile.user.username|first|upper }}
+            </div>
 
-    <form method="POST"
-          action="{% url 'toggle_follow' profile.user.username %}">
-        {% csrf_token %}
+            <div class="profile-info">
+                <h1>{{ profile.user.username }}</h1>
+                <p class="profile-joined">
+                    Joined {{ profile.created_at|date:"F Y" }}
+                </p>
+            </div>
+        </div>
 
-        {% if is_following %}
-            <button type="submit">Unfollow</button>
-        {% else %}
-            <button type="submit">Follow</button>
-        {% endif %}
-    </form>
+        <div class="profile-bio">
+            <h3>About</h3>
+            <p>{{ profile.bio|default:"No bio available." }}</p>
+        </div>
 
-{% endif %}
+        <div class="profile-stats">
+            <div>
+                <strong>{{ posts.count }}</strong>
+                <span>Posts</span>
+            </div>
 
+            <div>
+                <strong>{{ followers_count }}</strong>
+                <span>Followers</span>
+            </div>
 
-    <a href="{% url 'feed' %}">Back to Feed</a>
-</body>
-</html>
-  
+            <div>
+                <strong>{{ following_count }}</strong>
+                <span>Following</span>
+            </div>
+        </div>
+
+        <div class="profile-actions">
+
+            {% if request.user == profile.user %}
+
+                <a href="{% url 'edit_profile' %}" class="btn">
+                    Edit Profile
+                </a>
+
+            {% elif request.user.is_authenticated %}
+
+                <form method="POST"
+                      action="{% url 'toggle_follow' profile.user.username %}">
+                    {% csrf_token %}
+
+                    {% if is_following %}
+                        <button type="submit" class="btn-secondary">
+                            Unfollow
+                        </button>
+                    {% else %}
+                        <button type="submit" class="btn">
+                            Follow
+                        </button>
+                    {% endif %}
+                </form>
+
+            {% endif %}
+
+            <a href="{% url 'feed' %}" class="btn-secondary">
+                Back to Feed
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- User Posts -->
+    <section class="profile-posts">
+
+        <h2>Posts</h2>
+
+        {% for post in posts %}
+
+            <article class="post-card">
+
+                <div class="post-header">
+                    <div class="post-author">
+                        <strong>{{ post.author.username }}</strong>
+                        <small>{{ post.created_at|date:"M d, Y · H:i" }}</small>
+                    </div>
+                </div>
+
+                <div class="post-content">
+                    <p>{{ post.content }}</p>
+                </div>
+
+                <div class="post-stats">
+                    <span>{{ post.likes.count }} Likes</span>
+                    <span>{{ post.comments.count }} Comments</span>
+                </div>
+
+            </article>
+
+        {% empty %}
+
+            <div class="empty-feed">
+                <h3>No posts yet</h3>
+                <p>This user hasn't shared anything yet.</p>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</div>
+
+{% endblock %}

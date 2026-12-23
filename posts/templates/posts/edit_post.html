@@ -1,0 +1,39 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Edit Post | Convo{% endblock %}
+
+{% block content %}
+
+<div class="create-post-container">
+
+    <div class="create-post-card">
+
+        <div class="create-post-header">
+            <h1>Edit Your Post</h1>
+            <p>Make changes to your published post.</p>
+        </div>
+
+        <form method="POST" class="create-post-form">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="create-post-actions">
+
+                <a href="{% url 'feed' %}" class="btn-secondary">
+                    Cancel
+                </a>
+
+                <button type="submit" class="btn">
+                    Save Changes
+                </button>
+
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

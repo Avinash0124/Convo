@@ -1,0 +1,1100 @@
+
+/* =================================
+   1. DESIGN VARIABLES
+================================= */
+
+:root {
+    --bg-primary: #15151D;
+    --bg-secondary: #1C1C27;
+    --bg-card: #22222E;
+    --bg-input: #191923;
+
+    --accent: #8B5CF6;
+    --accent-hover: #7C3AED;
+
+    --text-primary: #F5F5F7;
+    --text-secondary: #A1A1B2;
+    --text-muted: #717184;
+
+    --border-color: #343442;
+
+    --success: #22C55E;
+    --danger: #EF4444;
+
+    --radius-sm: 6px;
+    --radius-md: 12px;
+    --radius-lg: 18px;
+
+    --transition: 0.2s ease;
+}
+
+
+/* =================================
+   2. GLOBAL RESET
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+
+    font-family: Inter, system-ui, -apple-system,
+                 BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+    font-size: 15px;
+    line-height: 1.6;
+    min-height: 100vh;
+}
+
+
+/* =================================
+   3. TYPOGRAPHY
+================================= */
+
+h1, h2, h3, h4 {
+    color: var(--text-primary);
+    line-height: 1.3;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+small {
+    color: var(--text-muted);
+}
+
+
+/* =================================
+   4. LINKS
+================================= */
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+a:hover {
+    color: var(--accent-hover);
+}
+
+
+/* =================================
+   5. NAVIGATION
+================================= */
+
+header {
+    background-color: var(--bg-secondary);
+    border-bottom: 1px solid var(--border-color);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+nav {
+    max-width: 1200px;
+    min-height: 70px;
+    margin: auto;
+    padding: 0 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: var(--text-primary);
+}
+
+.logo:hover {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.nav-links form {
+    margin: 0;
+}
+
+
+/* =================================
+   6. MAIN LAYOUT
+================================= */
+
+.container {
+    width: min(100% - 40px, 1100px);
+    margin: 40px auto;
+}
+
+
+/* =================================
+   7. BUTTONS
+================================= */
+
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 18px;
+
+    background-color: var(--accent);
+    color: white;
+
+    border: none;
+    border-radius: var(--radius-md);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+button:hover,
+.btn:hover {
+    background-color: var(--accent-hover);
+    color: white;
+    transform: translateY(-1px);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+}
+
+
+/* =================================
+   8. FORMS
+================================= */
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 12px 14px;
+
+    background-color: var(--bg-input);
+    color: var(--text-primary);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+
+    font: inherit;
+    outline: none;
+    transition: var(--transition);
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--accent);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 110px;
+}
+
+label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+
+/* =================================
+   9. NOTIFICATIONS
+================================= */
+
+.messages {
+    margin-bottom: 24px;
+}
+
+.message {
+    padding: 12px 16px;
+    margin-bottom: 10px;
+
+    border-radius: var(--radius-md);
+    background-color: var(--bg-card);
+
+    border: 1px solid var(--border-color);
+}
+
+.message.success {
+    border-left: 4px solid var(--success);
+}
+
+.message.error {
+    border-left: 4px solid var(--danger);
+}
+
+
+/* =================================
+   10. RESPONSIVE LAYOUT
+================================= */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 14px 18px;
+        flex-wrap: wrap;
+    }
+
+    .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+    }
+
+    .container {
+        width: min(100% - 28px, 1100px);
+        margin: 24px auto;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    nav {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .nav-links {
+        width: 100%;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    button,
+    .btn {
+        padding: 9px 14px;
+    }
+
+}
+
+
+/* =================================
+   11. AUTHENTICATION PAGES
+   =================================*/
+
+.auth-container {
+    min-height: 75vh;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 30px 15px;
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 440px;
+
+    padding: 36px;
+
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.auth-header {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.auth-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.auth-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.auth-card form p {
+    margin-bottom: 18px;
+}
+
+.auth-card form ul {
+    margin: 8px 0 0 20px;
+    color: var(--text-muted);
+    font-size: 13px;
+}
+
+.auth-card .helptext {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.auth-button {
+    width: 100%;
+    margin-top: 10px;
+}
+
+.auth-footer {
+    margin-top: 24px;
+    padding-top: 20px;
+
+    border-top: 1px solid var(--border-color);
+
+    text-align: center;
+    font-size: 14px;
+}
+
+.auth-footer p {
+    color: var(--text-secondary);
+}
+
+.auth-footer a {
+    font-weight: 600;
+}
+
+
+/* Authentication form errors */
+
+.errorlist {
+    list-style: none;
+    color: var(--danger);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.auth-card input {
+    margin-top: 5px;
+}
+
+.auth-card label {
+    margin-top: 8px;
+}
+
+@media (max-width: 480px) {
+
+    .auth-card {
+        padding: 25px 20px;
+    }
+
+    .auth-header h1 {
+        font-size: 24px;
+    }
+
+}
+
+/* =================================
+   12. FEED PAGE
+================================= */
+
+.feed-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin: 25px 0 30px;
+}
+
+.feed-header h1 {
+    font-size: 30px;
+    margin-bottom: 5px;
+}
+
+.feed-header p {
+    color: var(--text-secondary);
+}
+
+.feed-container {
+    max-width: 750px;
+    margin: 0 auto;
+}
+
+.post-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.post-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.post-author {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.post-author a {
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.post-author small {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.post-content {
+    margin: 22px 0;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.post-stats {
+    display: flex;
+    gap: 20px;
+    padding: 12px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.post-actions {
+    display: flex;
+    gap: 10px;
+    margin: 15px 0;
+}
+
+.btn-secondary {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    padding: 9px 16px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+}
+
+.btn-danger {
+    background: transparent;
+    color: var(--danger);
+    border: 1px solid var(--danger);
+    padding: 7px 12px;
+    border-radius: var(--radius-md);
+    cursor: pointer;
+}
+
+.btn-danger:hover {
+    background-color: var(--danger);
+    color: white;
+}
+
+.comment-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.comment-form textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+.comment-form button {
+    align-self: flex-end;
+}
+
+.comments-section {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.comment {
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-md);
+}
+
+.comment strong {
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.comment p {
+    margin-top: 5px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.empty-feed {
+    text-align: center;
+    padding: 55px 20px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.empty-feed p {
+    color: var(--text-secondary);
+    margin: 12px 0 22px;
+}
+
+@media (max-width: 600px) {
+    .feed-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .post-card {
+        padding: 18px;
+    }
+
+    .post-header {
+        gap: 10px;
+    }
+}
+
+/* =================================
+   13. CREATE POST PAGE
+================================= */
+
+.create-post-container {
+    max-width: 700px;
+    margin: 55px auto;
+    padding: 0 15px;
+}
+
+.create-post-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+}
+
+.create-post-header {
+    margin-bottom: 28px;
+}
+
+.create-post-header h1 {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.create-post-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.create-post-form textarea {
+    min-height: 180px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.create-post-form .helptext {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.create-post-form .errorlist {
+    list-style: none;
+    color: var(--danger);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.create-post-actions {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .create-post-card {
+        padding: 22px 18px;
+    }
+
+    .create-post-header h1 {
+        font-size: 24px;
+    }
+}
+
+/* =================================
+   14. PROFILE PAGE
+================================= */
+
+.profile-container {
+    max-width: 850px;
+    margin: 35px auto;
+    padding: 0 15px;
+}
+
+.profile-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 30px;
+    margin-bottom: 35px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.profile-avatar {
+    width: 75px;
+    height: 75px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.profile-info h1 {
+    font-size: 27px;
+}
+
+.profile-joined {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.profile-bio {
+    margin-top: 28px;
+}
+
+.profile-bio h3 {
+    font-size: 15px;
+    margin-bottom: 8px;
+}
+
+.profile-bio p {
+    color: var(--text-secondary);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.profile-stats {
+    display: flex;
+    gap: 45px;
+    padding: 22px 0;
+    margin-top: 20px;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.profile-stats div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.profile-stats strong {
+    font-size: 21px;
+}
+
+.profile-stats span {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.profile-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.profile-posts h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+@media (max-width: 480px) {
+    .profile-card {
+        padding: 22px 18px;
+    }
+
+    .profile-avatar {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+
+    .profile-info h1 {
+        font-size: 22px;
+    }
+
+    .profile-stats {
+        justify-content: space-between;
+        gap: 10px;
+    }
+
+    .profile-stats strong {
+        font-size: 18px;
+    }
+}
+
+/* =================================
+   15. EDIT PROFILE PAGE
+================================= */
+
+.edit-profile-container {
+    max-width: 650px;
+    margin: 55px auto;
+    padding: 0 15px;
+}
+
+.edit-profile-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: 32px;
+}
+
+.edit-profile-header {
+    margin-bottom: 28px;
+}
+
+.edit-profile-header h1 {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.edit-profile-header p {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.edit-profile-form textarea {
+    min-height: 150px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.edit-profile-form .helptext {
+    display: block;
+    margin-top: 6px;
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+.edit-profile-form .errorlist {
+    list-style: none;
+    color: var(--danger);
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.edit-profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+@media (max-width: 480px) {
+    .edit-profile-card {
+        padding: 22px 18px;
+    }
+
+    .edit-profile-header h1 {
+        font-size: 23px;
+    }
+}
+
+/* =================================
+   16. NAVIGATION IMPROVEMENTS
+================================= */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 8px 0;
+    transition: var(--transition);
+}
+
+.nav-links a.active {
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.nav-links a.active::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 2px;
+    background-color: var(--accent);
+    border-radius: 2px;
+}
+
+.nav-links form {
+    margin: 0;
+}
+
+.nav-logout {
+    background: transparent;
+    color: var(--text-secondary);
+    padding: 8px 0;
+    font-weight: 500;
+}
+
+.nav-logout:hover {
+    background: transparent;
+    color: var(--danger);
+    transform: none;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        gap: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        width: 100%;
+    }
+
+    .nav-links a,
+    .nav-links form {
+        font-size: 13px;
+    }
+
+    .nav-links form {
+        margin-left: auto;
+    }
+}
+
+/* Like Button States */
+
+.btn-liked {
+    background-color: rgba(139, 92, 246, 0.18);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 10px 18px;
+    border-radius: var(--radius-sm);
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-liked:hover {
+    background-color: var(--accent);
+    color: white;
+}
+
+/* Comment Header */
+
+.comment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+}
+
+.comment-header a {
+    color: var(--text-primary);
+}
+
+.comment-header a:hover {
+    color: var(--accent);
+}
+
+.comment-header small {
+    color: var(--text-muted);
+    font-size: 12px;
+}
+
+/* Comment Character Counter */
+
+.character-counter {
+    display: block;
+    text-align: right;
+    color: var(--text-muted);
+    font-size: 12px;
+    margin-top: -8px;
+    margin-bottom: 10px;
+}
+
+/* Empty Feed */
+
+.empty-feed {
+    text-align: center;
+    padding: 60px 24px;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+}
+
+.empty-feed-icon {
+    font-size: 42px;
+    color: var(--accent);
+    margin-bottom: 16px;
+}
+
+.empty-feed h2 {
+    margin-bottom: 10px;
+}
+
+.empty-feed p {
+    color: var(--text-secondary);
+    max-width: 420px;
+    margin: 0 auto 24px;
+    line-height: 1.7;
+}
+
+/* Feed Pagination */
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 32px 0;
+}
+
+.pagination-btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-sm);
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+    transition: var(--transition);
+}
+
+.pagination-btn:hover:not(.disabled) {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.pagination-btn.disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.pagination-info {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+@media (max-width: 480px) {
+    .pagination {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+
+    .pagination-btn {
+        padding: 9px 12px;
+    }
+}
+
+/* Comment Delete Button */
+
+.comment-delete-btn {
+    background: transparent;
+    color: var(--text-muted);
+    border: none;
+    padding: 4px 0;
+    font-size: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.comment-delete-btn:hover {
+    color: var(--danger);
+    background: transparent;
+    transform: none;
+}
+
+/* Post Owner Actions */
+
+.post-owner-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: nowrap;
+    width: max-content;
+}
+
+.post-owner-actions form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: auto;
+    margin: 0;
+}
+
+.post-owner-actions .btn-secondary,
+.post-owner-actions .btn-danger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+    width: auto;
+    margin: 0;
+}
